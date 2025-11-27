@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Appium Automation Test" parallel="none">
+	<parameter name="platformName" value="android" />
+	<parameter name="environment" value="UAT" /> <!-- Production / UAT-->
+	<parameter name="groups" value="Regression" />
+	<parameter name="deviceName" value="Nandakiran" />
+	<test name="Appium_App_Android">
+		<classes>
+			<class name="src.test.java.tests.LoginTests.java">
+				<methods>
+					<include
+						name="verifyLogin" />
+				</methods>
+			</class>
+		</classes>
+	</test>
+</suite>

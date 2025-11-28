@@ -1,12 +1,9 @@
 package generic;
 
-import java.awt.Point;
-import java.lang.reflect.Array;
 import java.time.Duration;
 import java.util.Arrays;
 
 import org.openqa.selenium.Dimension;
-import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Pause;
 import org.openqa.selenium.interactions.PointerInput;
@@ -159,4 +156,89 @@ public class W3CActions {
 		.addAction(finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
 		driver.perform(Arrays.asList(actions));
 	}
+
+	/**
+	 * @description this method is used for scrool up or down until element is visible.
+	 * @param element   {@link WebElement}
+	 * @param direction {@link Direction}
+	 * @param maxScroll <code>int</code>
+	 */
+	public static void scrollUntilVisibleUporDown(WebElement element, Direction direction , int maxScroll){
+		int i = 0;
+		while(i <= maxScroll) {
+			try {
+				element.isDisplayed();
+				return;
+			} catch (Exception ignore) {
+				if(maxScroll == i)
+					throw new IllegalArgumentException("element is not found within "+maxScroll+" scrolls :: please check here ==> "+ignore.getMessage());
+				swipeUpOrDown(direction, 1);
+				i++;
+			}
+		}
+	}
+	
+	/**
+	 * @description this method is used for scrool right or left until element is visible .
+	 * @param element   {@link WebElement}
+	 * @param direction {@link Direction}
+	 * @param maxScroll <code>int</code>
+	 */
+	public static void scrollUntilVisibleRightOrLeft(WebElement element, Direction direction , int maxScroll){
+		int i = 0;
+		while(i <= maxScroll) {
+			try {
+				element.isDisplayed();
+				return;
+			} catch (Exception ignore) {
+				if(maxScroll == i)
+					throw new IllegalArgumentException("element is not found within "+maxScroll+" scrolls :: please check here ==> "+ignore.getMessage());
+				swipeRightOrLeft(direction, 1);
+				i++;
+			}
+		}
+	}
+	
+	/**
+	 * @description this method is used for drag and drop.
+	 * @param startX <code>int</code>
+	 * @param startY <code>int</code>
+	 * @param endX   <code>int</code>
+	 * @param endY   <code>int</code>
+	 */
+	public static void dragAndDrop(int startX, int startY, int endX, int endY) {
+		finger = new PointerInput(Kind.MOUSE, "finger");
+		actions = new Sequence(finger, 1);
+		actions.addAction(finger.createPointerMove(Duration.ZERO, PointerInput.Origin.viewport(), startX, startY))
+		.addAction(finger.createPointerDown(MouseButton.LEFT.asArg()))
+		.addAction(finger.createPointerMove(Duration.ofMillis(600), PointerInput.Origin.viewport(), endX, endY))
+		.addAction(finger.createPointerUp(MouseButton.LEFT.asArg()));
+		driver.perform(Arrays.asList(actions));
+	}
+	
+	/**
+	 * @description this method is used for drag and drop elements.
+	 * @param source {@link WebElement}
+	 * @param target {@link WebElement}
+	 */
+	public static void dragAndDropElements(WebElement source, WebElement target) {
+		Dimension sourceDimensions = source.getSize();
+		int startX = sourceDimensions.getWidth()/2;
+		int startY = sourceDimensions.getHeight()/2;
+		Dimension targetDimensions = target.getSize();
+		int endX = targetDimensions.getWidth()/2;
+		int endY = targetDimensions.getHeight()/2;
+		dragAndDrop(startX, startY, endX, endY);
+	}
 }
+
+
+
+
+
+
+
+
+
+
+
